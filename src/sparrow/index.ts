@@ -1,0 +1,6 @@
+export { Sparrow, type SparrowOptions } from './Sparrow.ts'
+export { ACTION_NAMES, ACTIONS, type ActionName } from './SparrowActions.ts'
+export { PLUMAGE, QUALITY, type Plumage, type PlumageName, type Quality } from './SparrowConfig.ts'
+export { SparrowMuscles } from './SparrowMuscles.ts'
+export { flatWorld, type Obstacle, type Perch, type Seed, type SparrowEvent, type SparrowWorld, type Zone } from './SparrowWorld.ts'
+export type { StateName } from './SparrowAnimation.ts'

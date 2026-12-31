@@ -1,0 +1,13 @@
+Sparrow 3D for Blender 5.3 or later
+
+sparrow.blend holds the bird, 310 bones, materials with packed textures, and 49 actions at 60 frames per second.
+The bird is life-size: 1 unit is 1 m. It stands on the ground plane and faces -Y.
+
+- Pick another animation in the Action Editor (Dope Sheet). The armature is named Sparrow.
+- Actions with wingbeats have keys on half frames too. The wings beat up to 22 times per second, so at 60 frames per second
+  some of the movement falls between frames. Render these with motion blur or slowed down.
+- WingBeat is one beat spread over 32 frames, and it loops. At its natural speed a beat takes 1/18 s.
+- Hops and flights move the bone "root" through space.
+- There is no control rig, only the bones.
+
+MIT License, see LICENSE.

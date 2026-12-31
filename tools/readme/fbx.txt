@@ -1,0 +1,19 @@
+Sparrow 3D as FBX
+
+mesh/      SK_Sparrow_LOD0 to LOD2: the bird with 310 bones, in 107,000, 42,000 and 14,000 triangles
+anim/      49 animations, one file each, bones only
+textures/  T_Sparrow_BaseColor (alpha cuts out the feathers) and T_Sparrow_Normal (OpenGL, +Y)
+
+Units are centimeters, and the bird is life-size, about 14 cm long. It faces +X, as Unreal Engine expects.
+
+Materials, by slot name. FBX files cannot carry these, so set them up once:
+- BodyFeather, FlightFeather: base color texture x vertex color, normal map, alpha clip at 0.42, two-sided. Roughness 0.9 and 0.68
+- Down: vertex color, roughness 1
+- Keratin (bill and feet): vertex color, roughness 0.5
+- Eye: vertex color, smooth clear coat
+Vertex colors are stored as sRGB. If your program reads them as linear values, raise them to the power of 2.2 first.
+
+Animations with wingbeats run at 120 frames per second, the rest at 60. Hops and flights move the bone "root".
+AS_Sparrow_WingBeat is one beat spread over 32 frames, and it loops. Play it 9.6 times as fast for the natural speed.
+
+MIT License, see LICENSE.

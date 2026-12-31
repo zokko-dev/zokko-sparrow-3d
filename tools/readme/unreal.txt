@@ -1,0 +1,18 @@
+Sparrow 3D for Unreal Engine 5.9
+
+Open SparrowLab.uproject. The map /Game/Sparrow/Maps/Studio shows the bird in a few of its animations.
+To use the bird in your own project, close the editor and copy Content/Sparrow into the Content folder there.
+
+Mesh/       SK_Sparrow with three levels of detail and 310 bones
+Anim/       49 animation sequences
+Materials/  Five materials. The feathers are masked and two-sided
+Textures/   Base color and normal map
+
+- The bird is life-size, about 14 cm long. Set the near clip plane to 1 cm (this project does), or close views get cut off.
+- Hops and flights move the bone "root". Turn on root motion in a sequence if the actor should follow.
+- AS_Sparrow_WingBeat is one beat spread over 32 frames, and it loops. Play it at 9.6 for the natural speed.
+- These are assets only. Behavior, controls and feather fluffing are part of the browser version.
+
+Made on a Mac. Not tested on Windows.
+
+MIT License, see LICENSE.

@@ -1,0 +1,676 @@
+:root {
+  color-scheme: light;
+  --ink: #23282b;
+  --soft: #5d6468;
+  --line: #d9d8d3;
+  --paper: #fbfaf7;
+  --accent: #7a3f2c;
+  --left: calc(16px + env(safe-area-inset-left));
+  --right: calc(16px + env(safe-area-inset-right));
+  --bottom: 16px;
+  /* Height of the strip with the links */
+  --foot: calc(36px + env(safe-area-inset-bottom));
+  --top: calc(14px + env(safe-area-inset-top));
+  font:
+    13px/1.6 system-ui,
+    'Hiragino Sans',
+    'Yu Gothic UI',
+    'Noto Sans JP',
+    sans-serif;
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #c9c5bd;
+}
+#app {
+  position: fixed;
+  inset: 0 0 var(--foot);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+canvas.scene {
+  touch-action: none;
+  cursor: grab;
+}
+canvas.scene:active {
+  cursor: grabbing;
+}
+canvas.overlay[hidden] {
+  display: none;
+}
+canvas.overlay {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #fff;
+  cursor: pointer;
+  text-align: left;
+  touch-action: manipulation;
+}
+button:hover {
+  border-color: #a9a69e;
+}
+button:active {
+  background: #efece5;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: calc(304px + env(safe-area-inset-right));
+  user-select: text;
+  -webkit-user-select: text;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding: 14px 16px 40px;
+  background: var(--paper);
+  border-left: 1px solid var(--line);
+}
+.panel[hidden] {
+  display: none;
+}
+.panel header {
+  margin-bottom: 10px;
+}
+.panel .close {
+  display: none;
+}
+.panel h1 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.panel header p {
+  margin: 0;
+  color: var(--soft);
+  font-size: 12px;
+}
+.panel h3 {
+  margin: 12px 0 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--soft);
+}
+.panel strong button {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 7px 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.grid.three {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+.grid button {
+  font-size: 12px;
+  padding: 3px 7px;
+}
+.tabs {
+  display: flex;
+  margin: 10px 0 4px;
+  border-bottom: 1px solid var(--line);
+}
+.tabs button {
+  flex: 1;
+  padding: 5px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-align: center;
+  color: var(--soft);
+}
+.tabs button[data-on] {
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 0 var(--ink);
+}
+.now {
+  margin: 8px 0 0;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+.note {
+  margin: 6px 0;
+  color: var(--soft);
+  font-size: 12px;
+}
+details {
+  border-top: 1px solid var(--line);
+}
+details:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+summary {
+  padding: 8px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+.body {
+  padding: 0 0 12px;
+}
+.slider {
+  display: grid;
+  grid-template-columns: 92px 1fr 48px;
+  align-items: center;
+  gap: 8px;
+  margin: 3px 0;
+}
+.slider input {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.slider output {
+  text-align: right;
+  font-size: 12px;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.check input {
+  accent-color: var(--accent);
+  margin: 0;
+}
+.checks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 8px;
+  font-size: 12px;
+}
+.select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+}
+.select span {
+  white-space: nowrap;
+}
+.select select,
+.select input[type='number'] {
+  padding: 2px 4px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #fff;
+  max-width: 150px;
+}
+.select input[type='number'] {
+  width: 82px;
+}
+table {
+  border-collapse: collapse;
+  font-size: 12px;
+}
+th,
+td {
+  padding: 3px 0;
+  border-bottom: 1px solid #ebe9e3;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  padding-right: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.bar {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  gap: 6px;
+  touch-action: none;
+  user-select: none;
+}
+.bar button {
+  padding: 7px 12px;
+  background: rgba(251, 250, 247, 0.92);
+}
+.links {
+  position: fixed;
+  inset: auto 0 0;
+  height: var(--foot);
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 var(--right) env(safe-area-inset-bottom) var(--left);
+  gap: 20px;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  white-space: nowrap;
+}
+.links a {
+  display: flex;
+  align-items: center;
+  color: var(--soft);
+  text-decoration: none;
+}
+.links a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.links select {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--soft);
+  cursor: pointer;
+}
+.quick {
+  position: absolute;
+  top: var(--top);
+  left: var(--left);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.toggle {
+  background: rgba(251, 250, 247, 0.92);
+}
+.scene {
+  display: none;
+}
+.hud {
+  position: absolute;
+  pointer-events: none;
+  left: 16px;
+  top: 46px;
+  margin: 0;
+  width: auto;
+  padding: 6px 11px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: rgba(251, 250, 247, 0.92);
+  border: 1px solid var(--line);
+  font:
+    11px/1.65 ui-monospace,
+    Menlo,
+    monospace;
+}
+.hud th,
+.hud td {
+  padding: 1px 0;
+  border: 0;
+}
+.hud th {
+  padding-right: 14px;
+  font-weight: 400;
+  text-align: left;
+}
+.notice {
+  position: absolute;
+  left: 50%;
+  bottom: 66px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 5px 13px;
+  background: rgba(35, 40, 43, 0.86);
+  color: #fff;
+  border-radius: 3px;
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+.notice.on {
+  opacity: 1;
+}
+.clean {
+  --foot: 0px;
+}
+.clean .links,
+.clean .panel,
+.clean .bar,
+.clean .quick,
+.clean .stick,
+.clean .pad,
+.clean .notice:not(.keep),
+.clean .hud {
+  display: none !important;
+}
+/* Below the bird on narrow screens. A phone on its side is too low for that, so there the panel stays at the right. */
+@media (max-width: 559px), (max-width: 720px) and (min-height: 501px) {
+  .panel {
+    width: 100%;
+    top: 48%;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+@media (max-width: 720px) {
+  .bar {
+    bottom: auto;
+    top: 50px;
+    flex-wrap: wrap;
+  }
+}
+
+/* Controls for fingers. The pad for moving is at the bottom left, the actions are at the bottom right. */
+.stick,
+.pad {
+  position: absolute;
+  bottom: var(--bottom);
+  display: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.gestures {
+  display: none;
+}
+.stick {
+  left: var(--left);
+  width: 128px;
+  height: 128px;
+  border: 1px solid rgba(35, 40, 43, 0.45);
+  border-radius: 50%;
+  background: rgba(251, 250, 247, 0.4);
+}
+/* Fingers often land beside the ring, so it reacts a little way outside its edge */
+.stick::after {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+}
+.stick i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 50px;
+  height: 50px;
+  margin: -25px;
+  border: 1px solid rgba(35, 40, 43, 0.55);
+  border-radius: 50%;
+  background: rgba(251, 250, 247, 0.9);
+}
+.stick[data-fast] {
+  border-color: var(--accent);
+}
+.stick[data-fast] i {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.pad {
+  right: var(--right);
+  grid-template-columns: repeat(3, 60px);
+  gap: 8px;
+  align-items: end;
+  justify-items: center;
+}
+.pad button {
+  width: 60px;
+  height: 60px;
+  padding: 0 2px;
+  border-color: rgba(35, 40, 43, 0.45);
+  border-radius: 50%;
+  background: rgba(251, 250, 247, 0.82);
+  font-size: 12px;
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
+  touch-action: none;
+}
+.pad button:lang(ja) {
+  font-size: 11px;
+}
+.pad button[hidden] {
+  display: none;
+}
+.pad button:active {
+  background: #e6e1d7;
+}
+.pad button[data-next] {
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+.pad .jump,
+.pad .jump:lang(ja) {
+  width: 72px;
+  height: 72px;
+  margin: -6px -6px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.pad small[hidden] {
+  display: none;
+}
+.pad small:not([hidden]) {
+  display: block;
+  margin-top: 1px;
+  font-size: 9.5px;
+  font-weight: 400;
+}
+
+.touch .stick {
+  display: block;
+}
+.touch .pad {
+  display: grid;
+}
+.touch .bar,
+.touch .keys {
+  display: none;
+}
+.touch .gestures {
+  display: table;
+}
+.touch .scene {
+  display: block;
+}
+.touch .quick {
+  right: var(--right);
+}
+.touch .toggle {
+  min-height: 40px;
+  padding: 0 12px;
+}
+.touch .hud {
+  top: calc(var(--top) + 50px);
+  left: var(--left);
+}
+.touch .notice {
+  bottom: calc(var(--bottom) + 156px);
+  max-width: calc(100% - 32px);
+  width: max-content;
+  text-align: center;
+}
+.touch .panel {
+  padding: 0 calc(16px + env(safe-area-inset-right)) 28px 16px;
+  font-size: 15px;
+}
+.touch .panel header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0 -16px 10px;
+  padding: 10px 16px 8px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.touch .panel .close {
+  display: block;
+  float: right;
+  min-height: 44px;
+  padding: 0 18px;
+}
+.touch .panel button {
+  min-height: 42px;
+  font-size: 14px;
+}
+.touch .tabs button {
+  font-size: 13px;
+}
+.touch .panel h3,
+.touch .note,
+.touch .panel table {
+  font-size: 13px;
+}
+.touch summary {
+  padding: 13px 0;
+}
+.touch .checks {
+  font-size: 14px;
+}
+.touch .check {
+  min-height: 40px;
+  gap: 9px;
+}
+.touch .check input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.touch .slider {
+  grid-template-columns: 104px 1fr 50px;
+  min-height: 42px;
+}
+.touch .slider input {
+  height: 40px;
+}
+@media (pointer: coarse) {
+  :root {
+    --foot: calc(42px + env(safe-area-inset-bottom));
+  }
+}
+.touch .links {
+  font-size: 14px;
+}
+@media (max-width: 720px) {
+  .links select {
+    margin-left: auto;
+  }
+}
+/* Safari zooms the page when a field with smaller text gets focus */
+.touch .links select {
+  font-size: 16px;
+}
+.touch .select select,
+.touch .select input {
+  min-height: 40px;
+  font-size: 16px;
+  max-width: none;
+}
+/* On a phone the settings take the place of the on-screen controls */
+@media (max-width: 720px), (max-height: 500px) {
+  .touch.open .stick,
+  .touch.open .pad {
+    display: none;
+  }
+  .touch.open .notice {
+    bottom: calc(52% + 12px);
+  }
+}
+@media (min-width: 721px) and (min-height: 501px) {
+  .touch.open .pad {
+    right: calc(304px + var(--right));
+  }
+}
+/* A phone on its side */
+@media (max-height: 500px) {
+  .touch .notice {
+    top: calc(var(--top) + 48px);
+    bottom: auto;
+  }
+  .touch:not(.open) .hud {
+    top: var(--top);
+    left: auto;
+    right: var(--right);
+    font-size: 10px;
+    line-height: 1.3;
+  }
+}
+@media (min-width: 560px) and (max-height: 500px) {
+  .touch.open .quick {
+    right: calc(304px + var(--right));
+  }
+  .touch.open .notice {
+    top: auto;
+    bottom: var(--bottom);
+    left: calc((100% - 304px - env(safe-area-inset-right)) / 2);
+    max-width: calc(100% - 336px - env(safe-area-inset-right));
+  }
+}
+/* The smallest phones, and larger ones with the display zoomed in */
+@media (max-width: 359px) {
+  .stick {
+    width: 104px;
+    height: 104px;
+  }
+  .stick i {
+    width: 42px;
+    height: 42px;
+    margin: -21px;
+  }
+  .pad {
+    grid-template-columns: repeat(3, 56px);
+    gap: 4px;
+  }
+  .pad button {
+    width: 56px;
+    height: 56px;
+    padding: 0;
+  }
+  .pad button:lang(ja) {
+    font-size: 10.5px;
+  }
+  .pad .jump,
+  .pad .jump:lang(ja) {
+    width: 66px;
+    height: 66px;
+    margin: -5px -5px 0 0;
+  }
+}

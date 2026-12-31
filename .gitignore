@@ -1,0 +1,7 @@
+.DS_Store
+node_modules/
+dist/
+
+# Written by tools/. The GLB is meant for Releases
+/release/
+/tools/out/
